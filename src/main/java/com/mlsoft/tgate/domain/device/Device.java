@@ -13,12 +13,17 @@ import java.time.LocalDateTime;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.DynamicUpdate;
 
 /**
  * 단말 마스터. 30초 주기 보고를 이력으로 쌓지 않고 단말당 1행의 최신 상태를 갱신한다.
  * 실제 DDL 은 schema.sql 이 담당하며, 아래 인덱스 선언은 매핑 문서화 목적이다.
+ * <p>
+ * {@code @DynamicUpdate}: 변경된 컬럼만 UPDATE 한다. 에이전트 상태 갱신과 관리자 차단이 동시에 일어나도
+ * 상태 갱신 UPDATE 에 blocked 컬럼이 포함되지 않으므로 차단 결과를 덮어쓰지 않는다(Lost Update 방지).
  */
 @Entity
+@DynamicUpdate
 @Table(
         name = "devices",
         uniqueConstraints = @UniqueConstraint(name = "uk_devices_device_id", columnNames = "device_id"),
@@ -79,4 +84,31 @@ public class Device {
 
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
+
+    /**
+     * 에이전트 상태 보고 반영. MAC 은 등록값과 일치 검증을 통과한 경우에만 호출되므로 갱신하지 않는다.
+     *
+     * @param clientReportedAt 에이전트가 보낸 시각 (참고용)
+     * @param serverReceivedAt 서버 수신 시각 → last_reported_at (미보고 판정 기준)
+     */
+    public void updateStatus(String ip, String os, String agentVersion, Boolean avRunning, LocalDate avUpdatedAt,
+                             LocalDateTime clientReportedAt, LocalDateTime serverReceivedAt) {
+        this.ip = ip;
+        this.os = os;
+        this.agentVersion = agentVersion;
+        this.avRunning = avRunning;
+        this.avUpdatedAt = avUpdatedAt;
+        this.clientReportedAt = clientReportedAt;
+        this.lastReportedAt = serverReceivedAt;
+        this.updatedAt = serverReceivedAt;
+    }
+
+    /** 표기 차이(대소문자, '-' 구분자)를 무시하고 등록 MAC 과 비교한다. */
+    public boolean hasMac(String mac) {
+        return mac != null && normalizeMac(this.mac).equals(normalizeMac(mac));
+    }
+
+    private static String normalizeMac(String mac) {
+        return mac.trim().toUpperCase().replace('-', ':');
+    }
 }

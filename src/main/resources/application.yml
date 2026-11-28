@@ -28,6 +28,9 @@ spring:
           batch_size: 500
 
 app:
+  agent:
+    # X-Timestamp 허용 오차 (서버 시각 기준 ±초). 재전송(Replay) 공격 가능 시간을 제한한다.
+    timestamp-tolerance-seconds: 60
   seed:
     # 데이터가 비어 있을 때 부서 10개, 단말 10,000대, viewer/admin 계정을 자동 생성
     enabled: ${SEED_ENABLED:true}

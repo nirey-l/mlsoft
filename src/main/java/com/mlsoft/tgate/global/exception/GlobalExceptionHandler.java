@@ -2,6 +2,7 @@ package com.mlsoft.tgate.global.exception;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
+import java.util.Comparator;
 import java.util.List;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -41,9 +42,21 @@ public class GlobalExceptionHandler {
     }
 
     // @RequestParam/@PathVariable 제약 위반 (예: size=0)
-    @ExceptionHandler({HandlerMethodValidationException.class, ConstraintViolationException.class})
-    public ResponseEntity<ErrorResponse> handleParamValidation(Exception e, HttpServletRequest request) {
+    @ExceptionHandler(HandlerMethodValidationException.class)
+    public ResponseEntity<ErrorResponse> handleParamValidation(HandlerMethodValidationException e,
+                                                               HttpServletRequest request) {
         return toResponse(ErrorCode.INVALID_INPUT, ErrorCode.INVALID_INPUT.getMessage(), request);
+    }
+
+    // Validator 로 직접 검증한 객체의 제약 위반 (예: 에이전트 상태 보고 본문)
+    @ExceptionHandler(ConstraintViolationException.class)
+    public ResponseEntity<ErrorResponse> handleConstraintViolation(ConstraintViolationException e,
+                                                                   HttpServletRequest request) {
+        List<ErrorResponse.FieldError> errors = e.getConstraintViolations().stream()
+                .map(v -> new ErrorResponse.FieldError(v.getPropertyPath().toString(), v.getMessage()))
+                .sorted(Comparator.comparing(ErrorResponse.FieldError::field))
+                .toList();
+        return toResponse(ErrorCode.INVALID_INPUT, ErrorCode.INVALID_INPUT.getMessage(), request, errors);
     }
 
     @ExceptionHandler(MissingRequestHeaderException.class)
