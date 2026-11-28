@@ -45,7 +45,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(HandlerMethodValidationException.class)
     public ResponseEntity<ErrorResponse> handleParamValidation(HandlerMethodValidationException e,
                                                                HttpServletRequest request) {
-        return toResponse(ErrorCode.INVALID_INPUT, ErrorCode.INVALID_INPUT.getMessage(), request);
+        List<ErrorResponse.FieldError> errors = e.getParameterValidationResults().stream()
+                .flatMap(result -> result.getResolvableErrors().stream()
+                        .map(error -> new ErrorResponse.FieldError(
+                                result.getMethodParameter().getParameterName(), error.getDefaultMessage())))
+                .toList();
+        return toResponse(ErrorCode.INVALID_INPUT, ErrorCode.INVALID_INPUT.getMessage(), request, errors);
     }
 
     // Validator 로 직접 검증한 객체의 제약 위반 (예: 에이전트 상태 보고 본문)

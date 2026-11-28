@@ -103,6 +103,10 @@ public class Device {
         this.updatedAt = serverReceivedAt;
     }
 
+    public boolean isUnreported(LocalDateTime now) {
+        return UnreportedPolicy.isUnreported(lastReportedAt, now);
+    }
+
     /** 표기 차이(대소문자, '-' 구분자)를 무시하고 등록 MAC 과 비교한다. */
     public boolean hasMac(String mac) {
         return mac != null && normalizeMac(this.mac).equals(normalizeMac(mac));
