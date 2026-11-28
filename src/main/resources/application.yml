@@ -1,0 +1,27 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: tgate
+  datasource:
+    # 기본값은 docker-compose 의 MySQL, 사내망 MySQL 사용 시 DB_URL/DB_USERNAME/DB_PASSWORD 로 오버라이드
+    url: ${DB_URL:jdbc:mysql://localhost:3306/mlsoft_tgate?serverTimezone=Asia/Seoul&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true}
+    username: ${DB_USERNAME:tgate}
+    password: ${DB_PASSWORD:tgate1234}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          batch_size: 500
+
+logging:
+  level:
+    com.mlsoft.tgate: INFO
