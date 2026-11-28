@@ -1,0 +1,17 @@
+{
+  "scenario": "unreported",
+  "concurrency": 50,
+  "totalRequests": 5000,
+  "success": 5000,
+  "failure": 0,
+  "statusCounts": {
+    "200": 5000
+  },
+  "avgMs": 31.2,
+  "p50Ms": 25.66,
+  "p95Ms": 70.39,
+  "p99Ms": 108.15,
+  "maxMs": 177.68,
+  "elapsedSec": 3.2,
+  "tps": 1563.8
+}

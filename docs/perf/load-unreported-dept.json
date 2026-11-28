@@ -1,0 +1,17 @@
+{
+  "scenario": "unreported-dept",
+  "concurrency": 50,
+  "totalRequests": 5000,
+  "success": 5000,
+  "failure": 0,
+  "statusCounts": {
+    "200": 5000
+  },
+  "avgMs": 23.53,
+  "p50Ms": 23.07,
+  "p95Ms": 39.12,
+  "p99Ms": 50.04,
+  "maxMs": 78.88,
+  "elapsedSec": 2.41,
+  "tps": 2073.7
+}

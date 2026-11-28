@@ -42,3 +42,6 @@ out/
 
 # md
 DESIGN.md
+
+# Python
+__pycache__/

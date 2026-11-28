@@ -1,0 +1,17 @@
+{
+  "scenario": "agent",
+  "concurrency": 50,
+  "totalRequests": 10000,
+  "success": 10000,
+  "failure": 0,
+  "statusCounts": {
+    "200": 10000
+  },
+  "avgMs": 20.54,
+  "p50Ms": 20.3,
+  "p95Ms": 30.09,
+  "p99Ms": 39.45,
+  "maxMs": 63.88,
+  "elapsedSec": 4.18,
+  "tps": 2393.4
+}
