@@ -33,6 +33,7 @@ spring:
     password: ${DB_PASSWORD}
 ```
 
+- 초기 관리자 비밀번호(`SEED_VIEWER_PASSWORD`, `SEED_ADMIN_PASSWORD`)도 같은 원칙으로 기본값을 제거하고, 운영에서는 샘플 단말 적재가 필요 없으므로 `SEED_ENABLED=false` 로 기동합니다.
 - 기본값이 없는 `${DB_URL}` 이 해석되지 않으면 Spring 이 `Could not resolve placeholder 'DB_URL'` 오류로 기동을 중단합니다.
 - 운영 비밀값(DB 비밀번호, 이후 추가될 JWT 서명 키 등)은 소스·JAR 에 포함하지 않고 서버 환경변수나 접근 제한된 외부 설정 파일
   (`--spring.config.additional-location=/etc/tgate/`)로만 주입합니다.

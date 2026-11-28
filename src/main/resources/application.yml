@@ -12,15 +12,28 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
     hikari:
       maximum-pool-size: 20
+  sql:
+    init:
+      # schema.sql 로 테이블·인덱스를 명시적으로 생성 (JPA 자동 DDL 미사용)
+      mode: always
   jpa:
     open-in-view: false
     hibernate:
-      ddl-auto: none
+      # 엔티티 매핑이 schema.sql 과 일치하는지 기동 시 검증만 수행
+      ddl-auto: validate
     properties:
       hibernate:
         format_sql: true
         jdbc:
           batch_size: 500
+
+app:
+  seed:
+    # 데이터가 비어 있을 때 부서 10개, 단말 10,000대, viewer/admin 계정을 자동 생성
+    enabled: ${SEED_ENABLED:true}
+    # 초기 관리자 비밀번호 (로컬 재현용 기본값, 운영에서는 기본값 제거 후 환경변수로만 주입)
+    viewer-password: ${SEED_VIEWER_PASSWORD:viewer1234}
+    admin-password: ${SEED_ADMIN_PASSWORD:admin1234}
 
 logging:
   level:

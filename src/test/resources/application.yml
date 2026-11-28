@@ -5,7 +5,16 @@ spring:
     username: sa
     password:
     driver-class-name: org.h2.Driver
+  sql:
+    init:
+      mode: always
   jpa:
     open-in-view: false
     hibernate:
-      ddl-auto: none
+      ddl-auto: validate
+
+app:
+  seed:
+    enabled: true
+    viewer-password: test-viewer-pw
+    admin-password: test-admin-pw
