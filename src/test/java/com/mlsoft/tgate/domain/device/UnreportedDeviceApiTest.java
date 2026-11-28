@@ -15,15 +15,18 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
  * 미보고 단말 조회 API 검증 (H2, 시드: 부서당 미보고 50대 / 전체 500대)
  * 데이터 조작이 있는 테스트는 @Transactional 로 롤백해 다른 테스트에 영향을 주지 않는다.
+ * (인증·인가 자체는 AuthApiTest / DeviceBlockApiTest 에서 검증하고, 여기서는 VIEWER 로 조회 로직만 검증)
  */
 @SpringBootTest
 @AutoConfigureMockMvc
+@WithMockUser(roles = "VIEWER")
 class UnreportedDeviceApiTest {
 
     private static final String URL = "/api/v1/devices/unreported";

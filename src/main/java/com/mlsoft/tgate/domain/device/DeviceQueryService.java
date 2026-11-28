@@ -1,6 +1,7 @@
 package com.mlsoft.tgate.domain.device;
 
 import com.mlsoft.tgate.domain.department.DepartmentRepository;
+import com.mlsoft.tgate.domain.device.dto.DeviceDetailResponse;
 import com.mlsoft.tgate.domain.device.dto.UnreportedDeviceResponse;
 import com.mlsoft.tgate.global.common.PageResponse;
 import com.mlsoft.tgate.global.exception.BusinessException;
@@ -44,5 +45,11 @@ public class DeviceQueryService {
             devices = deviceRepository.findByDepartmentIdAndLastReportedAtBefore(departmentId, cutoff, pageable);
         }
         return PageResponse.from(devices.map(device -> UnreportedDeviceResponse.of(device, now)));
+    }
+
+    public DeviceDetailResponse findDetail(String deviceId) {
+        Device device = deviceRepository.findByDeviceId(deviceId)
+                .orElseThrow(() -> new BusinessException(ErrorCode.DEVICE_NOT_FOUND));
+        return DeviceDetailResponse.of(device, LocalDateTime.now(clock));
     }
 }

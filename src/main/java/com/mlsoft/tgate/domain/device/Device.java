@@ -1,5 +1,7 @@
 package com.mlsoft.tgate.domain.device;
 
+import com.mlsoft.tgate.global.exception.BusinessException;
+import com.mlsoft.tgate.global.exception.ErrorCode;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -101,6 +103,24 @@ public class Device {
         this.clientReportedAt = clientReportedAt;
         this.lastReportedAt = serverReceivedAt;
         this.updatedAt = serverReceivedAt;
+    }
+
+    /** 차단. 이미 차단된 단말이면 409 (상태 충돌) */
+    public void block(LocalDateTime now) {
+        if (blocked) {
+            throw new BusinessException(ErrorCode.ALREADY_BLOCKED);
+        }
+        this.blocked = true;
+        this.updatedAt = now;
+    }
+
+    /** 차단 해제. 차단 상태가 아니면 409 (상태 충돌) */
+    public void unblock(LocalDateTime now) {
+        if (!blocked) {
+            throw new BusinessException(ErrorCode.NOT_BLOCKED);
+        }
+        this.blocked = false;
+        this.updatedAt = now;
     }
 
     public boolean isUnreported(LocalDateTime now) {

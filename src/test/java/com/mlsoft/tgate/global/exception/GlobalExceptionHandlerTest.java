@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
 @SpringBootTest
@@ -18,7 +19,8 @@ class GlobalExceptionHandlerTest {
     MockMvc mockMvc;
 
     @Test
-    void 존재하지_않는_경로는_공통_ErrorResponse_포맷의_404를_반환한다() throws Exception {
+    @WithMockUser(roles = "VIEWER")
+    void 인증된_사용자가_존재하지_않는_경로는_공통_ErrorResponse_포맷의_404를_반환한다() throws Exception {
         mockMvc.perform(get("/api/v1/not-exists"))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.success").value(false))

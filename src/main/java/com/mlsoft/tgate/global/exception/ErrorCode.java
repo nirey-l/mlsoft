@@ -17,6 +17,8 @@ public enum ErrorCode {
 
     // 401
     UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "A001", "인증이 필요합니다."),
+    LOGIN_FAILED(HttpStatus.UNAUTHORIZED, "A003", "아이디 또는 비밀번호가 올바르지 않습니다."),
+    INVALID_TOKEN(HttpStatus.UNAUTHORIZED, "A004", "유효하지 않거나 만료된 토큰입니다."),
 
     // 403
     FORBIDDEN(HttpStatus.FORBIDDEN, "A002", "접근 권한이 없습니다."),
@@ -31,6 +33,10 @@ public enum ErrorCode {
 
     // 405
     METHOD_NOT_ALLOWED(HttpStatus.METHOD_NOT_ALLOWED, "C004", "지원하지 않는 HTTP 메서드입니다."),
+
+    // 409
+    ALREADY_BLOCKED(HttpStatus.CONFLICT, "D002", "이미 차단된 단말입니다."),
+    NOT_BLOCKED(HttpStatus.CONFLICT, "D003", "차단 상태가 아닌 단말입니다."),
 
     // 500
     INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "C005", "서버 내부 오류가 발생했습니다.");
